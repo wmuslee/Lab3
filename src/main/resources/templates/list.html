@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>Task List</h2>
+    <a class="btn btn-primary mb-3" href="/new">+ Add Task</a>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Deadline</th>
+            <th>Completed</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasks}">
+            <td th:text="${task.id}"></td>
+            <td th:text="${task.name}"></td>
+            <td th:text="${task.deadlineDate}"></td>
+            <td th:text="${task.completed}"></td>
+            <td>
+                <!-- здесь убрали /tasks -->
+                <a th:href="@{'/' + ${task.id}}" class="btn btn-info btn-sm">View</a>
+                <a th:href="@{'/' + ${task.id} + '/edit'}" class="btn btn-warning btn-sm">Edit</a>
+                <form th:action="@{'/' + ${task.id} + '/delete'}"
+                      method="post" style="display:inline;">
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
